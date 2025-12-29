@@ -1,0 +1,30 @@
+<div class="products">
+    <h1>PRODUCTS</h1>
+
+    <div>
+        <input type="text"
+            placeholder="Search products..."
+            (input)="onSearch($any($event.target).value)"
+            id=""
+        >
+    </div>
+
+    <div class="filter">
+        <label for="category">Category  </label>
+        <select id="category" (change)="onCategoryChange($any($event.target).value)">
+            <option *ngFor="let ctg of categories$ | async">{{ ctg }}</option>
+        </select>
+    </div>
+</div>
+
+<div *ngIf="filteredProducts$ | async as products">
+
+    <p *ngIf="products.length === 0" class="no-products">No products found</p>
+
+    <div *ngIf="products.length > 0" class="product-grid">
+    <div class="product-card" *ngFor="let product of filteredProducts$ | async">
+        <img [src]="product.thumbnail" [alt]="product.title">
+        <h3>{{ product.title }}</h3>
+    </div>
+</div>
+</div>

@@ -2,7 +2,10 @@ import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing-module';
+import { HttpClientModule } from '@angular/common/http';
+
 import { App } from './app';
+import { ProductsModule } from './products/products-module';
 
 @NgModule({
   declarations: [
@@ -10,7 +13,9 @@ import { App } from './app';
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    HttpClientModule,
+    ProductsModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners()
