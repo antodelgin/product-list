@@ -24,7 +24,8 @@ input:active{
   display: flex;
   justify-content: space-between;
   align-items:center;
-  padding: 20px;
+  /* padding: 20px; */
+  padding: 20px 32px;
   margin-bottom: 16px;
 }
 
@@ -42,6 +43,7 @@ input:active{
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 16px;
+  padding: 20px;
 }
 
 .product-card {
