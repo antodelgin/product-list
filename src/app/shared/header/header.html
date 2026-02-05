@@ -1,0 +1,13 @@
+<div class="header">
+    <h1>Product App</h1>
+
+    <nav class="navigation">
+        <a routerLink="/home" routerLinkActive="active">Home</a>
+        <a routerLink="/products" routerLinkActive="active">Products</a>
+        <a class="cart" routerLink="/cart" routerLinkActive="active">Cart <span class="badge">{{overallQuantity$ | async}}</span></a>
+    </nav>
+    <div class="user-action">
+        <button class="logout-btn" (click)="logout()">Logout</button>
+        <!-- Your logout button should not use both (click) and routerLink, navigate programmatically -->
+    </div>
+</div>

@@ -1,0 +1,127 @@
+<!-- 
+<div class="container" *ngIf="product$ | async as product">
+
+  <app-product-card
+    variant="details"
+    [product]="product"
+    [quantity]="quantity"
+    [showQuantity]="true"
+    (increase)="increaseQuantity(product.id)"
+    (decrease)="decreaseQuantity(product.id)"
+    (add)="addToCart(product)">
+  </app-product-card>
+
+</div> -->
+
+<!-- <div class="container"  *ngIf="variant === 'details'"> -->
+<div class="container" >
+  <div *ngIf="product$ | async as product" class="product-container">
+    <!-- <div class="product-container"> -->
+
+      
+
+
+      <app-product-card
+      
+      [product]="product"
+      [quantity]="quantity"
+      [showQuantity]="true"
+      (add)="addToCart(product)"
+      (increase)="increaseQuantity(product.id)"
+      (decrease)="decreaseQuantity(product.id)"
+      variant="details"
+      >
+        
+
+      </app-product-card>
+
+
+
+      <div class="product-info">
+        <h2>{{product.brand}} {{ product.title }}</h2>
+
+        <h2>${{product.price}}</h2>
+        <h4 class="rating">
+          <span>{{ product?.rating }} ⭐</span>
+        </h4>
+        <p>{{product.description}}</p>
+        <br>
+        <h3>Product Details</h3>
+        <!-- <app-product-card [product]="product" variant="details"></app-product-card> -->
+
+        <table>
+          <tr>
+            <td>Brand</td>
+            <td>{{product.brand}}</td>
+          </tr>
+          <tr>
+            <td>Category</td>
+            <td>{{product.category}}</td>
+          </tr>
+          <tr>
+            <td>Dimensions</td>
+            <td>{{product.dimensions.width}} x {{product.dimensions.height}} x {{product.dimensions.depth}} Millimeters</td>
+          </tr>
+          <tr>
+            <td>Warranty</td>
+            <td>{{product.warrantyInformation}}</td>
+          </tr>
+          <tr>
+            <td>Shipping Information</td>
+            <td>{{product.shippingInformation}}</td>
+          </tr>
+          <tr>
+            <td>Availability Status</td>
+            <td>{{product.availabilityStatus}}</td>
+          </tr>
+
+          <tr>
+            <td>Return Policy</td>
+            <td>{{product.returnPolicy}}</td>
+          </tr>
+
+        </table>
+      </div>
+  
+
+
+  </div>
+
+  <!-- <p *ngIf="added" class="added">Added to cart successfully...</p> -->
+
+        
+
+</div>
+
+
+
+<!-- <div class="product-image-container">
+        <button routerLink="/products">&lt;&lt;</button>
+        <img [src]="product.thumbnail" [alt]="product.title" >
+        <div class="quantity-container">
+          <button class="quantity-btn" (click)="decreaseQuantity(product.id)">-</button>
+          <span>{{quantity}} </span>
+          <button class="quantity-btn" (click)="increaseQuantity(product.id)">+</button>
+        </div>
+        <button class="cart-btn" (click)="addToCart(product)" routerLink="/cart">
+          Add to Cart
+        </button>
+
+      </div> -->
+
+
+
+
+
+
+
+
+
+      <!-- <app-product-card
+   *ngIf="product$ | async as product"
+   [product]="product"
+   [showQuantity]="true"
+   (add)="addToCart(product)"
+   (increase)="increaseQuantity(product.id)"
+   (decrease)="decreaseQuantity(product.id)">
+</app-product-card> -->

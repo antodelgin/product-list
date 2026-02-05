@@ -1,0 +1,63 @@
+<div class="cart-container">
+    <div *ngIf="(cartItems$ | async)?.length; else emptyCart" class="cart">
+
+
+        <!-- <div *ngFor="let item of cartItems$ | async"> -->
+            <!-- <div class="cart-item">
+                <div class="item-quantity">
+                    <a [routerLink]="['/product', item.id]">
+                        <img [src]="item.thumbnail" >
+                    </a>
+                    <div>
+                        <button (click)="decreaseQuantity(item.id)">-</button>
+                        <span> {{item.quantity}} </span>
+                        <button (click)="increaseQuantity(item.id)">+</button>
+                    </div>
+                </div>
+
+                <div class="item-info">
+                    <div>
+                        <p>{{item.title}}</p>
+                        <p>${{item.price}}</p>
+                        <button (click)="removeItem(item.id)">Remove item</button>
+
+                    </div>
+                    <p>Total: ${{item.quantity * item.price}}</p>
+                </div>
+            </div> -->
+
+            <app-product-card
+                *ngFor="let item of cartItems$ | async"
+                variant="cart"
+                [item]="item"
+                [quantity]="item.quantity"
+                (increase)="increaseQuantity(item.id)"
+                (decrease)="decreaseQuantity(item.id)"
+                (remove)="removeItem(item.id)">
+            </app-product-card>
+
+
+        <!-- </div> -->
+
+        <!-- <app-product-card
+            *ngFor="let item of cartItems$ | async"
+            variant="cart"
+            [product]="item"
+            [quantity]="item.quantity"
+            (increase)="increaseQuantity(item.id)"
+            (decrease)="decreaseQuantity(item.id)"
+            (remove)="removeItem(item.id)">
+        </app-product-card> -->
+
+        <div class="cart-overall-total">
+            <h4>Quantity: {{overallQuantity$ | async}} </h4> 
+            <h4 class="total-price">Total Price: </h4> <h3>${{overallPrice$ | async}}</h3>
+        </div>
+    </div>
+</div>
+
+
+<ng-template #emptyCart>
+    <p>Cart is Empty</p>
+</ng-template>
+

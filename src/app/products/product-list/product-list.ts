@@ -8,12 +8,12 @@ import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
 })
-export class ProductList implements OnInit {
+export class ProductListComponent implements OnInit {
 
   products$!: Observable<ProductDisplay[]>;
   categories$!: Observable<string[]>;
   filteredProducts$!: Observable<ProductDisplay[]>
-  
+
   private searchTerm$ = new BehaviorSubject<string>('');
   private selectedCategory$ = new BehaviorSubject<string>('All');
 
@@ -42,9 +42,7 @@ export class ProductList implements OnInit {
           return matchedCategory && matchedSearch;
         })
       }
-        // category ==='All' ? products : products.filter(p => p.category === category))
-    ))
-
+     ))
   }
 
   onCategoryChange(category: string){
@@ -55,5 +53,7 @@ export class ProductList implements OnInit {
     this.searchTerm$.next(value);
   }
 
-
+  logout(){
+    sessionStorage.clear();
+  }
 }

@@ -1,0 +1,33 @@
+<form [formGroup]="signUpForm" class="signup-form" (ngSubmit)="onSubmit()">
+
+    <h2>Sign Up</h2>
+
+    <label>Name</label>
+    <input type="text" formControlName="name" placeholder="Enter name">
+    <div *ngIf="signUpForm.controls['name'].invalid && (signUpForm.controls['name'].dirty || signUpForm.controls['name'].touched || submitted)" style="color:crimson">
+        <small *ngIf="signUpForm.controls['name'].errors && signUpForm.controls['name'].errors['required']">Name is required.</small>
+    </div>
+
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="Enter email">
+    <div *ngIf="signUpForm.controls['email'].invalid && (signUpForm.controls['email'].dirty || signUpForm.controls['email'].touched || submitted)" style="color:crimson">
+        <small *ngIf="signUpForm.controls['email'].errors && signUpForm.controls['email'].errors['required']">Email is required.</small>
+        <small *ngIf="signUpForm.controls['email'].errors && signUpForm.controls['email'].errors['email']">Email must be valid.</small>
+    </div>
+
+    <label>Password</label>
+    <input type="password" formControlName="password" placeholder="Enter password">
+    <div *ngIf="signUpForm.controls['password'].invalid && (signUpForm.controls['password'].dirty || signUpForm.controls['password'].touched || submitted)" style="color:crimson">
+        <small *ngIf="signUpForm.controls['password'].errors && signUpForm.controls['password'].errors['required']">Password is required.</small>
+        <small *ngIf="signUpForm.controls['password'].errors && signUpForm.controls['password'].errors['minlength']">Password should be alteast 6 characters.</small>
+    </div>
+
+    <button type="submit">Sign Up</button>
+
+    <p *ngIf="success" class="success">Account created successfully!</p>
+
+
+    <p>Already have an account? <a routerLink="/">Login</a></p>
+
+</form>
+

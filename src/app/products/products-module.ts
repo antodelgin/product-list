@@ -1,19 +1,26 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ProductList } from './product-list/product-list';
+import {  ProductListComponent } from './product-list/product-list';
 import { FormsModule } from '@angular/forms';
-import { AppRoutingModule } from "../app-routing-module";
+import { ProductDetailsComponent } from './product-details/product-details';
+import { ProductsRoutingModule } from './products-routing-module';
+import { SharedModule } from '../shared/shared-module';
+import { Header } from '../shared/header/header';
 
 
 
 @NgModule({
   declarations: [
-    ProductList
+    ProductListComponent,
+    ProductDetailsComponent,
+    
   ],
   imports: [
     CommonModule, FormsModule,
-    AppRoutingModule
+    ProductsRoutingModule, SharedModule
+
 ],
-  exports: [ProductList] 
+  exports: [ProductListComponent, ProductDetailsComponent] 
+  ,
 })
 export class ProductsModule { }

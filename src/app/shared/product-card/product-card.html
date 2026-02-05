@@ -1,0 +1,68 @@
+<!-- details -->
+<div class="container" *ngIf="variant==='details'">
+  <div class="product-image-container">
+      <button routerLink="/products">&lt;&lt;</button>
+      <img [src]="product.thumbnail" [alt]="product.title" >
+      <div class="quantity-container">
+        <button class="quantity-btn" (click)="decrease.emit()">-</button>
+        <span>{{quantity}} </span>
+        <button class="quantity-btn" (click)="increase.emit()">+</button>
+      </div>
+      
+      <button class="cart-btn" (click)="add.emit()">
+        Add to Cart
+      </button>
+    </div>
+
+</div>
+
+<!-- list -->
+<div class="product-card" [routerLink]="['product', product.id]" *ngIf="variant==='list'">
+  <img [src]="product.thumbnail" [alt]="product.title">
+  <h3>{{ product.title }}</h3> 
+</div>
+
+<!-- cart  -->
+ <!-- <div > -->
+<div class="cart-item" *ngIf="variant==='cart'">
+    <div class="item-quantity">
+        <a [routerLink]="['/product', item.id]">
+            <img [src]="item.thumbnail" >
+        </a>
+        <div>
+            <button (click)="decrease.emit()">-</button>
+            <span> {{item.quantity}} </span>
+            <!-- <button (click)="increaseQuantity(item.id)">+</button> -->
+            <button (click)="increase.emit()">+</button>
+
+        </div>
+    </div>
+
+
+    <div class="item-info">
+        <div>
+            <p>{{item.title}}</p>
+            <p>${{item.price}}</p>
+            <button (click)="remove.emit()">Remove item</button>
+
+        </div>
+        <p>Total: ${{item.quantity * item.price}}</p>
+    </div>
+</div>
+<!-- </div> -->
+
+
+
+
+
+
+
+
+
+
+        <!-- <button class="quantity-btn" (click)="decreaseQuantity(product.id)">-</button> -->
+        <!-- <button class="quantity-btn" (click)="increaseQuantity(product.id)">+</button> -->
+
+<!-- <button class="cart-btn" (click)="addToCart(product)" routerLink="/cart">
+        Add to Cart
+      </button> -->

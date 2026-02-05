@@ -6,16 +6,20 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { App } from './app';
 import { ProductsModule } from './products/products-module';
+import { AuthModule } from './auth/auth-module';
+import { Header } from './shared/header/header';
+import { ProductCard } from './shared/product-card/product-card';
+import { SharedModule } from './shared/shared-module';
 
 @NgModule({
   declarations: [
-    App
+    App,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
-    ProductsModule
+    SharedModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners()

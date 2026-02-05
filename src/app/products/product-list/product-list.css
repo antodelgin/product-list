@@ -1,8 +1,8 @@
-input{
+.search{
   padding: 8px;
   border-radius: 5px;
-  border: 0;
-  width: 300px;
+  border: 1px solid black;
+  width: 350px;
   cursor: pointer;
 
 }
@@ -18,14 +18,12 @@ input:active{
 }
 
 .products{
-  background-color: #1877F2;
-  color: #fff;
   box-sizing: border-box;
   display: flex;
-  justify-content: space-between;
+  gap: 20px;
+  justify-content: center;
   align-items:center;
-  /* padding: 20px; */
-  padding: 20px 32px;
+  padding: 24px 32px;
   margin-bottom: 16px;
 }
 
@@ -74,11 +72,12 @@ input:active{
     flex-direction: column;
     gap: 20px;
   }
-  input{
-  padding: 8px;
-  border-radius: 5px;
-  border: 0;
-  width: 150px;
+  .search{
+    padding: 8px;
+    border-radius: 5px;
+    border: 0;
+    width: 150px;
+    border: 1px solid black;
 
   }
 }
